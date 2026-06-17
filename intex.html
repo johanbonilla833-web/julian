@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julean - Zoólogo Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #16191c 0%, #0b0c10 100%);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Contenedor Principal de la Aplicación */
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            height: 750px;
+            background-color: #111418;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            display: flex;
+            overflow: hidden;
+            border: 1px solid #22272e;
+        }
+
+        /* Panel Lateral Izquierdo (Presentación Premium) */
+        .sidebar {
+            width: 35%;
+            background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid #22272e;
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .brand p {
+            color: #00ffaa;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #8b949e;
+            line-height: 1.4;
+        }
+
+        .feature-item strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .sidebar-footer {
+            font-size: 0.8rem;
+            color: #484f58;
+        }
+
+        /* Ventana del Chat (Derecha) */
+        .chat-window {
+            width: 65%;
+            display: flex;
+            flex-direction: column;
+            background-color: #12161a;
+        }
+
+        /* Encabezado del Chat */
+        .chat-header {
+            padding: 20px 30px;
+            background-color: #161b22;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #22272e;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #1f2937, #111827);
+            border: 2px solid #00ffaa;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #00ffaa;
+            font-size: 1.3rem;
+            margin-right: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 170, 0.2);
+        }
+
+        .status h2 {
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .status p {
+            font-size: 0.8rem;
+            color: #8b949e;
+        }
+
+        /* Área de Mensajes */
+        .chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message.bot {
+            background-color: #1f242c;
+            color: #f0f6fc;
+            align-self: flex-start;
+            border-top-left-radius: 4px;
+            border-left: 3px solid #00ffaa;
+        }
+
+        .message.user {
+            background-color: #238636;
+            color: #ffffff;
+            align-self: flex-end;
+            border-top-right-radius: 4px;
+        }
+
+        /* Área de Entrada */
+        .chat-input-area {
+            padding: 20px 30px;
+            background-color: #161b22;
+            border-top: 1px solid #22272e;
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-input {
+            flex: 1;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 15px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: #00ffaa;
+            box-shadow: 0 0 10px rgba(0, 255, 170, 0.1);
+        }
+
+        .send-btn {
+            background-color: #21262d;
+            color: #00ffaa;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            background-color: #00ffaa;
+            color: #0d1117;
+            border-color: #00ffaa;
+            box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+        }
+
+        /* Barra de scroll personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #12161a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- PANEL IZQUIERDO -->
+        <div class="sidebar">
+            <div class="brand">
+                <h1>Julean</h1>
+                <p>Especialista Zoológico</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <strong>Taxonomía y Especies</strong>
+                    Consulta sobre mamíferos, aves, reptiles, anfibios, peces e insectos.
+                </div>
+                <div class="feature-item">
+                    <strong>Base de Datos Estricta</strong>
+                    Julean está configurado para ignorar temas ajenos a la fauna y la biología animal.
+                </div>
+                <div class="feature-item">
+                    <strong>Estilo Ejecutivo</strong>
+                    Respuestas directas, científicas y sin rodeos.
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                Sistema de Consulta Animal v1.0
+            </div>
+        </div>
+
+        <!-- VENTANA DE CHAT -->
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="avatar">J</div>
+                <div class="status">
+                    <h2>Julean</h2>
+                    <p>Módulo de Inteligencia Animal Activo</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    Saludos. Soy Julean, especialista en biología y taxonomía animal. ¿Sobre qué especie, tipo o clasificación del reino animal deseas consultar hoy?
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="userInput" class="chat-input" placeholder="Pregúntame sobre un animal o especie..." onkeypress="checkEnter(event)">
+                <button class="send-btn" onclick="sendMessage()">Consultar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+
+        // Palabras clave para validar si habla de animales
+        const palabrasClaveAnimales = [
+            'animal', 'especie', 'perro', 'gato', 'leon', 'león', 'tigre', 'ave', 'pajaro', 'mamifero', 'reptil', 
+            'anfibio', 'pez', 'peces', 'insecto', 'tiburon', 'águila', 'aguila', 'oso', 'elefante', 'ballena', 
+            'dinosaurio', 'extincion', 'habitat', 'fauna', 'selva', 'reino', 'insecto', 'gato', 'caballo', 'lobo'
+        ];
+
+        // Respuestas preprogramadas basadas en lógica local (Simulación)
+        const respuestasBase = {
+            "mamiferos": "Los mamíferos (Mammalia) son una clase de vertebrados amniotas homeotermos (de sangre caliente) que poseen glándulas mamarias productoras de leche con las que alimentan a las crías. Ejemplos: cetáceos, felinos, primates.",
+            "reptiles": "Los reptiles (Reptilia) son animales vertebrados amniotas provistos de escamas epidérmicas de queratina. Son ectotermos (sangre fría) y su reproducción suele ser ovípara.",
+            "aves": "Las aves son animales vertebrados, endotermos, caracterizados por tener el cuerpo cubierto de plumas, un pico sin dientes y extremidades anteriores modificadas como alas.",
+            "león": "El Panthera leo es un mamífero carnívoro de la familia de los félidos. Es el segundo felino más grande del mundo tras el tigre y habita principalmente en regiones de África subsahariana.",
+            "lobo": "El Canis lupus es una especie de mamífero placentario del orden de los carnívoros. Comparte un ancestro común con el perro doméstico y destaca por su estructura social en manadas."
+        };
+
+        function sendMessage() {
+            const query = userInput.value.trim();
+            if (query === '') return;
+
+            // Mostrar mensaje del usuario
+            appendMessage(query, 'user');
+            userInput.value = '';
+
+            setTimeout(() => {
+                const respuestaBot = procesarPregunta(query.toLowerCase());
+                appendMessage(respuestaBot, 'bot');
+            }, 800);
+        }
+
+        function procesarPregunta(texto) {
+            // Regla estricta: Comprobar si el texto menciona temas de animales
+            const esTemaAnimal = palabrasClaveAnimales.some(palabra => texto.includes(palabra));
+
+            if (!esTemaAnimal) {
+                return "Mi sistema está programado exclusivamente para analizar el reino animal, especies y clasificaciones biológicas. Por favor, replantea tu pregunta hacia ese ámbito.";
+            }
+
+            // Buscar si tenemos una respuesta específica guardada
+            for (let clave in respuestasBase) {
+                if (texto.includes(clave)) {
+                    return respuestasBase[clave];
+                }
+            }
+
+            // Respuesta genérica inteligente si habla de animales pero no está en la base local
+            return `Has consultado sobre un aspecto del reino animal. Como base de datos zoológica, te confirmo que dicha especie/tipo pertenece a un nicho ecológico específico. (Nota: Para conectar esto a respuestas infinitas, puedes enlazar mi código a la API de OpenAI o Gemini).`;
+        }
+
+        function appendMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            messageDiv.innerText = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function checkEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
